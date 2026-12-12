@@ -1,7 +1,7 @@
 [//]: # "☕ FloraCafe – Backend"
 
 <p align="center">
-  <img src="./src/assets/images/jasmine-tea.jpg" alt="FloraCafe Logo" width="180" />
+  <img src="./uploads/images/jasmine-tea.jpg" alt="FloraCafe Logo" width="180" />
 </p>
 
 <h3 align="center">Spring Boot Café Management</h3>
@@ -143,16 +143,16 @@ The backend follows a layered architecture inspired by Spring Boot enterprise ap
 ```
 
 ### Layer Responsibilities
-| Layer | Responsibility |
-| :--- | :--- |
-| **Controller** | Handles HTTP requests and responses |
-| **DTO** | Defines request and response structures |
-| **Service** | Contains application business logic |
-| **Repository** | Handles persistence operations |
-| **Model** | Defines application entities |
-| **Security** | Handles authentication and authorization |
-| **Config** | Configures application components |
-| **Exception** | Handles application errors centrally |
+| Layer          | Responsibility                           |
+| :------------- | :--------------------------------------- |
+| **Controller** | Handles HTTP requests and responses      |
+| **DTO**        | Defines request and response structures  |
+| **Service**    | Contains application business logic      |
+| **Repository** | Handles persistence operations           |
+| **Model**      | Defines application entities             |
+| **Security**   | Handles authentication and authorization |
+| **Config**     | Configures application components        |
+| **Exception**  | Handles application errors centrally     |
 
 ### Request Processing Flow
 1. The frontend sends an HTTP request.
@@ -169,18 +169,18 @@ The backend follows a layered architecture inspired by Spring Boot enterprise ap
 
 ## 🧰 Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| **Java 17+** | Backend programming language |
-| **Spring Boot** | Backend application framework |
-| **Spring Web** | REST API development |
-| **Spring Security** | Authentication and authorization |
-| **Spring Data JPA** | Persistence abstraction |
-| **JWT** | Token-based authentication |
-| **Maven / Gradle** | Build and dependency management |
-| **JSON** | API data exchange |
-| **WebSocket** | Bidirectional communication configuration |
-| **JUnit** | Backend testing |
+| Technology          | Purpose                                   |
+| ------------------- | ----------------------------------------- |
+| **Java 17+**        | Backend programming language              |
+| **Spring Boot**     | Backend application framework             |
+| **Spring Web**      | REST API development                      |
+| **Spring Security** | Authentication and authorization          |
+| **Spring Data JPA** | Persistence abstraction                   |
+| **JWT**             | Token-based authentication                |
+| **Maven / Gradle**  | Build and dependency management           |
+| **JSON**            | API data exchange                         |
+| **WebSocket**       | Bidirectional communication configuration |
+| **JUnit**           | Backend testing                           |
 
 > **Database:** Configure the actual database according to the project's persistence dependency and `application.properties`. The supplied folder structure does not establish whether the application uses MySQL, PostgreSQL, or another database.
 
@@ -190,16 +190,16 @@ The backend follows a layered architecture inspired by Spring Boot enterprise ap
 
 Before running the backend, install the following:
 
-| Software | Recommended Version |
-|---|---|
-| **Java JDK** | 17 or newer |
-| **Spring Boot** | Compatible with project configuration |
-| **Maven** | 3.9+ if using Maven |
-| **MySQL/PostgreSQL** | Only if configured by the project |
-| **Git** | Latest stable |
-| **IntelliJ IDEA / Eclipse** | Recommended IDE |
-| **Postman** | API testing |
-| **Docker** | Optional for containerization |
+| Software                    | Recommended Version                   |
+| --------------------------- | ------------------------------------- |
+| **Java JDK**                | 17 or newer                           |
+| **Spring Boot**             | Compatible with project configuration |
+| **Maven**                   | 3.9+ if using Maven                   |
+| **MySQL/PostgreSQL**        | Only if configured by the project     |
+| **Git**                     | Latest stable                         |
+| **IntelliJ IDEA / Eclipse** | Recommended IDE                       |
+| **Postman**                 | API testing                           |
+| **Docker**                  | Optional for containerization         |
 
 Verify Java:
 ```bash
@@ -283,14 +283,14 @@ mvnw.cmd clean install
 ## ⚙️ Environment Configuration
 
 ### Environment Variable Reference
-| Variable | Description | Example |
-|---|---|---|
-| `SERVER_PORT` | Backend server port | `8080` |
-| `JWT_SECRET` | Secret used for JWT signing | `Secure random secret` |
-| `FRONTEND_URL` | Allowed frontend origin | `http://localhost:5173` |
-| `DATABASE_URL` | Database connection URL | `JDBC URL` |
-| `DATABASE_USERNAME` | Database username | `root` |
-| `DATABASE_PASSWORD` | Database password | `Local database password` |
+| Variable            | Description                 | Example                   |
+| ------------------- | --------------------------- | ------------------------- |
+| `SERVER_PORT`       | Backend server port         | `8080`                    |
+| `JWT_SECRET`        | Secret used for JWT signing | `Secure random secret`    |
+| `FRONTEND_URL`      | Allowed frontend origin     | `http://localhost:5173`   |
+| `DATABASE_URL`      | Database connection URL     | `JDBC URL`                |
+| `DATABASE_USERNAME` | Database username           | `root`                    |
+| `DATABASE_PASSWORD` | Database password           | `Local database password` |
 
 ### Root-Level Environment Variables
 If you use a root `.env` file for local development tooling, keep it separate from Spring Boot configuration unless a tool explicitly loads it.
@@ -368,40 +368,40 @@ The React application communicates with the backend through the configured API b
 FloraCafe provides REST API controllers for its core business modules. The following table describes the controller responsibilities. Exact paths and HTTP methods should be verified against annotations in the source code.
 
 ### API Modules
-| Controller | Responsibility |
-|---|---|
-| `AuthController` | User registration and login |
-| `MenuController` | Menu item operations |
-| `OrderController` | Customer order operations |
-| `AdminController` | Administrative operations |
-| `ShopController` | Shop configuration and availability |
+| Controller        | Responsibility                      |
+| ----------------- | ----------------------------------- |
+| `AuthController`  | User registration and login         |
+| `MenuController`  | Menu item operations                |
+| `OrderController` | Customer order operations           |
+| `AdminController` | Administrative operations           |
+| `ShopController`  | Shop configuration and availability |
 
 ### Expected API Operations
-| Module | Operation | Description |
-|---|---|---|
-| **Auth** | Register | Create a customer account |
-| **Auth** | Login | Authenticate a customer |
-| **Menu** | Get menu | Retrieve available menu items |
-| **Orders** | Create order | Submit a customer order |
-| **Orders** | Get orders | Retrieve order information |
-| **Orders** | Update order | Modify order information |
-| **Admin** | Manage customers | Administrative customer operations |
-| **Admin** | Manage orders | Administrative order operations |
-| **Shop** | Get settings | Retrieve shop configuration |
-| **Shop** | Update settings | Modify shop configuration |
+| Module     | Operation        | Description                        |
+| ---------- | ---------------- | ---------------------------------- |
+| **Auth**   | Register         | Create a customer account          |
+| **Auth**   | Login            | Authenticate a customer            |
+| **Menu**   | Get menu         | Retrieve available menu items      |
+| **Orders** | Create order     | Submit a customer order            |
+| **Orders** | Get orders       | Retrieve order information         |
+| **Orders** | Update order     | Modify order information           |
+| **Admin**  | Manage customers | Administrative customer operations |
+| **Admin**  | Manage orders    | Administrative order operations    |
+| **Shop**   | Get settings     | Retrieve shop configuration        |
+| **Shop**   | Update settings  | Modify shop configuration          |
 
 ### Example REST API Structure
-| Method | Example Endpoint | Purpose |
-|---|---|---|
-| `POST` | `/api/auth/signup` | Register user |
-| `POST` | `/api/auth/login` | Authenticate user |
-| `GET` | `/api/menu` | Retrieve menu |
-| `POST` | `/api/orders` | Create order |
-| `GET` | `/api/orders` | Retrieve orders |
-| `GET` | `/api/orders/{id}` | Retrieve order details |
-| `PUT` | `/api/orders/{id}` | Update order |
-| `GET` | `/api/shop` | Retrieve shop information |
-| `GET` | `/api/admin/customers` | Retrieve customers |
+| Method | Example Endpoint       | Purpose                   |
+| ------ | ---------------------- | ------------------------- |
+| `POST` | `/api/auth/signup`     | Register user             |
+| `POST` | `/api/auth/login`      | Authenticate user         |
+| `GET`  | `/api/menu`            | Retrieve menu             |
+| `POST` | `/api/orders`          | Create order              |
+| `GET`  | `/api/orders`          | Retrieve orders           |
+| `GET`  | `/api/orders/{id}`     | Retrieve order details    |
+| `PUT`  | `/api/orders/{id}`     | Update order              |
+| `GET`  | `/api/shop`            | Retrieve shop information |
+| `GET`  | `/api/admin/customers` | Retrieve customers        |
 
 ### Example Login Request
 ```json
@@ -446,14 +446,14 @@ http://localhost:8080/swagger-ui/index.html
 FloraCafe uses JWT-based authentication components.
 
 ### Security Components
-| File | Responsibility |
-|---|---|
-| `SecurityConfig.java` | Spring Security configuration |
-| `JwtAuthenticationFilter.java` | Processes incoming JWT authentication |
-| `JwtService.java` | Generates and validates tokens |
-| `CustomUserDetailsService.java` | Loads user details |
-| `AuthService.java` | Handles authentication business logic |
-| `HashGenerator.java` | Supports password hashing-related functionality |
+| File                            | Responsibility                                  |
+| ------------------------------- | ----------------------------------------------- |
+| `SecurityConfig.java`           | Spring Security configuration                   |
+| `JwtAuthenticationFilter.java`  | Processes incoming JWT authentication           |
+| `JwtService.java`               | Generates and validates tokens                  |
+| `CustomUserDetailsService.java` | Loads user details                              |
+| `AuthService.java`              | Handles authentication business logic           |
+| `HashGenerator.java`            | Supports password hashing-related functionality |
 
 ### Authentication Workflow
 ```text
@@ -505,15 +505,15 @@ Authorization: Bearer YOUR_JWT_TOKEN
 The backend uses model and repository layers to represent and access application data.
 
 ### Domain Models
-| Model | Description |
-|---|---|
-| `User.java` | Customer and administrative user information |
-| `Role.java` | User role representation |
-| `MenuItem.java` | Café menu item information |
-| `Order.java` | Customer order information |
-| `OrderItem.java` | Individual order line items |
-| `OrderStatus.java` | Order status representation |
-| `ShopSettings.java` | Shop configuration |
+| Model               | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `User.java`         | Customer and administrative user information |
+| `Role.java`         | User role representation                     |
+| `MenuItem.java`     | Café menu item information                   |
+| `Order.java`        | Customer order information                   |
+| `OrderItem.java`    | Individual order line items                  |
+| `OrderStatus.java`  | Order status representation                  |
+| `ShopSettings.java` | Shop configuration                           |
 
 ### Repository Layer
 ```text
@@ -593,13 +593,13 @@ mvn clean verify
 ```
 
 ### Recommended Testing Coverage
-| Test Type | Purpose |
-|---|---|
-| **Unit tests** | Validate service logic |
-| **Controller tests** | Validate HTTP behavior |
-| **Repository tests** | Validate persistence |
-| **Security tests** | Validate authentication and authorization |
-| **Integration tests** | Validate complete application workflows |
+| Test Type             | Purpose                                   |
+| --------------------- | ----------------------------------------- |
+| **Unit tests**        | Validate service logic                    |
+| **Controller tests**  | Validate HTTP behavior                    |
+| **Repository tests**  | Validate persistence                      |
+| **Security tests**    | Validate authentication and authorization |
+| **Integration tests** | Validate complete application workflows   |
 
 ---
 
@@ -621,13 +621,13 @@ mvn clean verify
 
 ### Option 2: AWS
 The backend can be deployed using AWS Elastic Beanstalk, ECS, App Runner, or EC2.
-| AWS Service | Purpose |
-|---|---|
-| **Elastic Beanstalk / ECS** | Application hosting |
-| **RDS** | Managed relational database |
-| **Secrets Manager** | Secure credentials |
-| **CloudWatch** | Application monitoring |
-| **ALB** | Traffic distribution |
+| AWS Service                 | Purpose                     |
+| --------------------------- | --------------------------- |
+| **Elastic Beanstalk / ECS** | Application hosting         |
+| **RDS**                     | Managed relational database |
+| **Secrets Manager**         | Secure credentials          |
+| **CloudWatch**              | Application monitoring      |
+| **ALB**                     | Traffic distribution        |
 
 ### Option 3: Heroku
 1. Connect the GitHub repository.
@@ -675,17 +675,17 @@ DATABASE_PASSWORD=your_database_password
 
 ## 🐛 Troubleshooting
 
-| Problem | Possible Solution |
-|---|---|
-| **Application fails to start** | Verify Java version and configuration |
-| **Database connection error** | Check database URL and credentials |
-| **JWT validation fails** | Verify signing secret and token expiration |
-| **CORS error** | Configure frontend origin in SecurityConfig |
-| **Port already in use** | Change SERVER_PORT |
-| **Maven dependency error** | Run `mvn clean install` |
-| **Menu data not loading** | Verify JSON resource and initializer |
-| **Unauthorized response** | Check bearer token and security rules |
-| **Order submission fails** | Verify request DTO and business validation |
+| Problem                        | Possible Solution                           |
+| ------------------------------ | ------------------------------------------- |
+| **Application fails to start** | Verify Java version and configuration       |
+| **Database connection error**  | Check database URL and credentials          |
+| **JWT validation fails**       | Verify signing secret and token expiration  |
+| **CORS error**                 | Configure frontend origin in SecurityConfig |
+| **Port already in use**        | Change SERVER_PORT                          |
+| **Maven dependency error**     | Run `mvn clean install`                     |
+| **Menu data not loading**      | Verify JSON resource and initializer        |
+| **Unauthorized response**      | Check bearer token and security rules       |
+| **Order submission fails**     | Verify request DTO and business validation  |
 
 ---
 

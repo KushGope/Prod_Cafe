@@ -17,12 +17,18 @@ spring:
     properties:
       hibernate:
         format_sql: false
+ 
 
 application:
+  upload:
+    dir: ${UPLOAD_DIR:uploads/images}
+    
   security:
     jwt:
       secret-key: ${JWT_SECRET}
       expiration: ${JWT_EXPIRATION:7200000}
+      guest-expiration: ${JWT_GUEST_EXPIRATION:3600000}
+
     oauth2:
       client:
         registration:
@@ -32,3 +38,5 @@ application:
             scope:
               - email
               - profile
+
+

@@ -100,8 +100,11 @@ public class SecurityConfig {
                                                 // Authentication
                                                 .requestMatchers("/api/auth/**").permitAll()
 
-                                                // Public Menu
+                                                // menu operations
                                                 .requestMatchers("/api/menu/**").permitAll()
+
+                                                // Public uploaded images
+                                                .requestMatchers("/uploads/**").permitAll()
 
                                                 // Guest and customer can place orders
                                                 .requestMatchers("/api/orders/**")
