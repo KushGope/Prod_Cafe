@@ -35,3 +35,7 @@ build/
 ### Environment Variables & Secrets ###
 .env
 .env.properties
+
+# struct.txt
+struct.txt
+structure.txt
