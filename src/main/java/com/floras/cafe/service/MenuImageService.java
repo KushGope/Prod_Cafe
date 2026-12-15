@@ -1,9 +1,6 @@
 package com.floras.cafe.service;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
@@ -25,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 public class MenuImageService {
 
     public final MenuRepository menuRepository;
+    public final CloudinaryService cloudinaryService;
 
     @Value("${application.upload.dir:uploads/images}")
     private String uploadDir;
@@ -38,23 +36,30 @@ public class MenuImageService {
         MenuItem menuItem = menuRepository.findById(menuId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Menu item not found"));
 
-        String originalName = file.getOriginalFilename();
-        String extension = (originalName != null && originalName.contains("."))
-                ? originalName.substring(originalName.lastIndexOf("."))
-                : ".jpg";
-
-        String filename = UUID.randomUUID() + extension;
-        Path directory = Paths.get(uploadDir, "menu");
-        Path target = directory.resolve(filename);
-
         try {
-            Files.createDirectories(directory);
-            Files.copy(file.getInputStream(), target);
-        } catch (IOException e) {
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to save image");
-        }
 
-        menuItem.setImageUrl("/uploads/menu/" + filename);
-        return menuRepository.save(menuItem);
+            Map<?, ?> result = cloudinaryService.uploadImage(file);
+            // String secureUrl = result.get("secure_url").toString();
+            String publicId = (String) result.get("public_id");
+
+            if (publicId == null) {
+                throw new IllegalStateException("Cloudinary response missing 'publicId': " + result);
+            }
+
+            String imageUrl = cloudinaryService.getOptimizedUrl(publicId);
+            // System.out.println("Uploaded URL: " + imageUrl);
+
+            menuItem.setImageUrl(imageUrl);
+            return menuRepository.save(menuItem);
+
+        } catch (ResponseStatusException e) {
+            throw e;
+
+        } catch (Exception e) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Unable to upload image to Cloudinary" + e.getMessage(),
+                    e);
+        }
     }
 }
