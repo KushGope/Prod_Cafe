@@ -12,8 +12,14 @@ spring:
 
 logging:
   level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
+    com.floras.cafe.service.CloudinaryService: DEBUG
+    com.floras.cafe.service.MenuService: DEBUG
+    com.floras.cafe.config.CloudinaryConfig: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
+    org.springframework.web.multipart: DEBUG
+    com.cloudinary: DEBUG
+    org.springframework.web.client: DEBUG
 
 application:
   cors:
